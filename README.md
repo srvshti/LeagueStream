@@ -95,9 +95,3 @@ This version adds production-support features that make the pipeline stronger fo
 - Added `dags/validation.py` to fail fast on missing columns, nulls, duplicate team rows, non-numeric standings, and invalid point ranges.
 - Inserted a `validate_football_positions` Airflow task before Snowflake staging/loading.
 - Added validation tests that can run without Snowflake credentials.
-
-## Resume Bullets
-
-- Hardened an Airflow + Snowflake ETL pipeline by adding pre-load data quality validation, deterministic identifiers, and pipeline integrity tests.
-- Refactored Python ETL code to remove import-time side effects, improving Airflow scheduler reliability and making the pipeline safer to test and deploy.
-- Implemented fail-fast checks for schema drift, duplicate records, nulls, and invalid numeric values before warehouse loading.
